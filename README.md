@@ -33,6 +33,21 @@ While mainstream AI frameworks rely on heavy Python runtimes (LangChain, CrewAI,
 - [Executive summary](EXECUTIVE_SUMMARY.md)
 - [Developer architecture diagram](DEVELOPER_ARCHITECTURE.md)
 - [REST API reference](API_REFERENCE.md)
+- [TronNote Web demo setup](frontend/TRONNOTE.md)
+
+---
+
+## TronNote - Private Notes, Anywhere
+
+TronNote is a browser-based notes workspace that keeps notes in local storage and uses Firebase AI Logic for hybrid AI. Short note tasks prefer on-device inference when Chrome's local model is available; longer notes and multi-note synthesis prefer cloud inference. The interface reports the inference source actually returned by Firebase AI Logic.
+
+### BuildHybridAI work
+
+The hackathon-focused work in this repository adds a dedicated React/Vite TronNote workspace, Firebase AI Logic hybrid inference for summaries, action items, tagging, and cross-note synthesis, App Check integration, and a transparent routing indicator. An optional OpenTron backend advisor receives only action and note metadata; it never receives note text and does not generate model responses.
+
+OpenTron's existing value is its local-first routing and deterministic orchestration foundation. In TronNote, that foundation informs the routing policy while all model generation runs through the Firebase AI Logic SDK in the web client.
+
+The runtime imports `firebase/ai` and calls `generateContent` in [`tronnote-firebase.ts`](frontend/src/lib/tronnote-firebase.ts). See [TronNote setup and submission details](frontend/TRONNOTE.md) for Firebase configuration, local development, testing, and the project summary.
 
 ---
 
@@ -93,8 +108,4 @@ Detailed performance data, stress tests, and hardware comparisons are available 
 
 ## 📄 License
 
-This repository is source-available.
-
-The code is publicly visible for evaluation and review purposes only. No rights are granted to use, modify, distribute, or commercialize this software without explicit written permission from the author.
-
-© 2026 Ermis & Roxana. All Rights Reserved.
+This repository is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).

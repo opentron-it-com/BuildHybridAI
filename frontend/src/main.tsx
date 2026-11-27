@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import App from './App';
+import { TronNotePage } from './pages/TronNotePage';
 import { initApiBase } from './lib/api';
 import { initAnalytics } from './lib/analytics';
 import './index.css';
@@ -65,21 +66,26 @@ function setupLinkInterceptor() {
 
 setupLinkInterceptor();
 
-// Fetch the API base URL from the Tauri backend before rendering.
-// This ensures TRON_PORT is defined in one place (the Rust backend).
-// In non-Tauri environments this is a no-op.
-initApiBase().finally(() => {
-  // Kick off analytics init in the background — it's never awaited so
-  // a slow/failed identity fetch never delays UI render.
-  void initAnalytics();
+const isTronNotePath = window.location.pathname.replace(/\/+$/, '') === '/tronnote';
 
+function renderApplication() {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <ErrorBoundary>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        {isTronNotePath
+          ? <TronNotePage />
+          : <BrowserRouter><App /></BrowserRouter>}
       </ErrorBoundary>
     </StrictMode>,
   );
-});
+}
+
+if (isTronNotePath) {
+  renderApplication();
+} else {
+  // The main OpenTron app needs its backend base URL before mounting.
+  initApiBase().finally(() => {
+    void initAnalytics();
+    renderApplication();
+  });
+}
