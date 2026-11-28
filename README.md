@@ -2,8 +2,8 @@
 >
 > **TronNote — Private Notes, Anywhere** is the standalone Web (Chrome) application built for **#BuildHybridAI 2026** using the **Firebase AI Logic Hybrid Inference SDK** and **Firebase App Check**.
 >
-> * 🌐 **Live Hosted Demo:** `[INSERT YOUR FIREBASE HOSTING URL]/tronnote`
-> * 🎥 **Demo Video (< 3 min):** [Watch on YouTube](https://youtube.com)
+> * 🌐 **Live Hosted Demo:** `https://opentron-msix.s3.eu-north-1.amazonaws.com/JVMAI-2.0.2.0-x64.msix` Install the app, after backend is started check TronNote at http://127.0.0.1:5174/tronnote.
+> * 🎥 **Demo Video (< 3 min):** [Watch on YouTube](https://www.youtube.com/watch?v=TNk97quXOQY)
 > * 📖 **TronNote Setup & Architecture Docs:** [`frontend/TRONNOTE.md`](./frontend/TRONNOTE.md)
 > * 💻 **Core Hybrid AI Implementation:** [`frontend/src/lib/tronnote-firebase.ts`](./frontend/src/lib/tronnote-firebase.ts)
 >
