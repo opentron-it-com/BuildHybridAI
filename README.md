@@ -1,3 +1,23 @@
+> 🏆 **#BuildHybridAI 2026 Judges — Start Here**
+>
+> **TronNote — Private Notes, Anywhere** is the standalone Web (Chrome) application built for **#BuildHybridAI 2026** using the **Firebase AI Logic Hybrid Inference SDK** and **Firebase App Check**.
+>
+> * 🌐 **Live Hosted Demo:** `https://opentron-msix.s3.eu-north-1.amazonaws.com/JVMAI-2.0.2.0-x64.msix` Install the app, after backend is started check TronNote at http://127.0.0.1:5174/tronnote.
+> * 🎥 **Demo Video (< 3 min):** [Watch on YouTube](https://www.youtube.com/watch?v=TNk97quXOQY)
+> * 📖 **TronNote Setup & Architecture Docs:** [`frontend/TRONNOTE.md`](./frontend/TRONNOTE.md)
+> * 💻 **Core Hybrid AI Implementation:** [`frontend/src/lib/tronnote-firebase.ts`](./frontend/src/lib/tronnote-firebase.ts)
+>
+> **Quick Local Run (No Java/Tauri Backend Required):**
+> ```bash
+> cd frontend
+> cp .env.example .env.local   # Add your Firebase Web config + VITE_FIREBASE_APPCHECK_DEBUG=true
+> npm install && npm run dev   # Open http://localhost:5173/tronnote in Chrome 139+
+> ```
+> *(Note: The Java 21 / Spring Boot engine below is our pre-existing OpenTron foundation. All `#BuildHybridAI` inference runs 100% client-side in `frontend/` via `firebase/ai`.)*
+
+---
+
+
 <p align="center">
   <img
     src="assets/OpenTron_Horizontal_Logo.png"
@@ -27,6 +47,28 @@
 **Open Tron** is a high-density, stateful multi-agent AI orchestrator built natively on **Java 21**, **Spring Boot**, and **PostgreSQL**. 
 
 While mainstream AI frameworks rely on heavy Python runtimes (LangChain, CrewAI, AutoGen) that quickly encounter high RAM usage and operational complexity, Open Tron delivers enterprise-grade concurrency, high throughput, and low-latency agent orchestration on low-cost hardware.
+
+## ⚡ BYOK Hybrid Mode: Frontier Reasoning Without IP Leaks or SaaS Markups
+
+> **Frontier AI reasoning without leaking your IP—or paying SaaS token markups.**
+
+Most AI developer tools force a bad trade-off: send sensitive code and business logic to third-party cloud servers at a steep markup, or settle for small local models that stall on complex engineering tasks. **JVMAI** (powered by the **OpenTron Java 21 runtime**) eliminates that compromise with **BYOK Hybrid Mode**:
+
+- 🔑 **Bring Your Own Keys (Zero Markup, Zero Lock-In):** Plug in your own **Anthropic** and **Google Gemini** API keys directly. Keys are encrypted at rest on your machine—never routed through a middleman proxy.
+- 🛡️ **CJAE Confidential Scrubbing Before Cloud Egress:** Before any complex prompt escalates to a cloud model, the **Confidential AI Engine (CJAE)** scans, redacts sensitive identifiers and secrets, and enforces workspace boundary rules—keeping raw business logic and proprietary alpha on your device.
+- 💸 **Prompt-Cached Cost Savings + Local Offloading (Up to 80–90% Lower Spend):** Routine classification, triage, and straightforward coding run free on preloaded local Ollama models (`Qwen3:4b`, `Qwen2.5-Coder:7b`, `DeepSeek-R1:8b`, `Gemma3:4b`). Only `COMPLEX` and `EXTREME` tasks escalate to frontier cloud models—using **prompt caching** and **bounded single-pass execution** (no runaway agent retry loops).
+
+---
+
+### 🔄 How a Request Flows in BYOK Hybrid Mode
+
+```text
+[Prompt] ──▶ 1. Local Triage (Qwen3:4b @ $0)
+                 ├── SIMPLE ───────────▶ 2. Local Ollama Execution (100% On-Device, $0 Token Cost)
+                 └── COMPLEX / EXTREME ─▶ 3. CJAE Scrubbing & Redaction (Secrets & Identifiers Stripped)
+                                              └──▶ 4. Prompt-Cached Single-Pass Cloud Call (Anthropic / Gemini)
+                                                        └──▶ 5. Local AES-256-GCM Telemetry & Cost Audit Log
+```
 
 ### Project docs
 
