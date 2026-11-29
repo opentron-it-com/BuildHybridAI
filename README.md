@@ -2,8 +2,8 @@
 
 > **#BuildHybridAI 2026 Submission** — A privacy-first hybrid note-taking web app powered by the **Firebase AI Logic Hybrid Inference SDK** and **Firebase App Check**.
 
-* 🌐 **Live Demo:** [https://web.app](https://web.app)
-* 🎥 **Demo Video (< 3 min):** [Watch on YouTube](https://youtube.com)
+* 🌐 **Live Demo:** [https://triplemlogisticstimemngt-41f69.web.app/tronnote](https://triplemlogisticstimemngt-41f69.web.app/tronnote)
+* 🎥 **Demo Video (< 3 min):** [Watch on YouTube]([https://youtube.com](https://www.youtube.com/watch?v=DhdM36fDkvw))
 * 💻 **Core Hybrid AI Implementation:** [`frontend/src/lib/tronnote-firebase.ts`](frontend/src/lib/tronnote-firebase.ts)
 * 🧪 **Routing Unit Tests:** [`frontend/src/lib/tronnote-routing.test.ts`](frontend/src/lib/tronnote-routing.test.ts)
 
