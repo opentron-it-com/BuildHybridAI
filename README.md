@@ -49,6 +49,8 @@ OpenTron's existing value is its local-first routing and deterministic orchestra
 
 The runtime imports `firebase/ai` and calls `generateContent` in [`tronnote-firebase.ts`](frontend/src/lib/tronnote-firebase.ts). See [TronNote setup and submission details](frontend/TRONNOTE.md) for Firebase configuration, local development, testing, and the project summary.
 
+**Live demo:** [TronNote — Private Notes, Anywhere](https://triplemlogisticstimemngt-41f69.web.app/tronnote)
+
 ---
 
 ## 🏗️ Architecture & Core Mechanics

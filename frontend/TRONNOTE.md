@@ -2,6 +2,8 @@
 
 TronNote is a focused notes workspace available at `/tronnote`. Notes are stored in the browser's local storage. Standard AI actions send only the selected note to Firebase AI Logic. **Synthesize all notes** explicitly sends every non-empty note; the interface reports whether the SDK actually used on-device or cloud inference.
 
+**Hosted judging demo:** [https://triplemlogisticstimemngt-41f69.web.app/tronnote](https://triplemlogisticstimemngt-41f69.web.app/tronnote)
+
 ## BuildHybridAI submission summary
 
 **TronNote — Private Notes, Anywhere** helps people summarize and organize notes while keeping short, routine tasks on-device when supported. Longer notes, complex tasks, or unavailable local models can use cloud inference through the same Firebase AI Logic hybrid SDK.
@@ -15,7 +17,7 @@ The optional OpenTron route advisor at `/v1/tronnote/route` receives only action
 ## Firebase setup
 
 1. Register a Web app in Firebase and enable Firebase AI Logic with the Gemini Developer API.
-2. Enable App Check for Firebase AI Logic. For production, register the app with a supported attestation provider and set its site key.
+2. Enable App Check for Firebase AI Logic. For production, register the web app with the reCAPTCHA Enterprise provider (Google Cloud Fraud Defense) and set its site key.
 3. Copy `.env.example` to `.env.local` and fill in the Firebase Web app values.
 4. For local development only, set `VITE_FIREBASE_APPCHECK_DEBUG=true`; no attestation-provider key is needed. Either register the generated browser token in Firebase Console, or set `VITE_FIREBASE_APPCHECK_DEBUG_TOKEN` to a token already registered there. Keep tokens out of source control. Never deploy a debug build or token.
 5. Start the frontend with `npm run dev`, then open `http://localhost:5173/tronnote`.
@@ -28,5 +30,6 @@ Run `npm test -- --run src/lib/tronnote-routing.test.ts` for routing tests and `
 
 - Select Web (Chrome) as the project platform.
 - Keep the GitHub repository public and licensed under Apache-2.0.
-- Provide a hosted demo URL and a public YouTube demonstration video no longer than three minutes, in English or with English subtitles.
+- Hosted judging demo: https://triplemlogisticstimemngt-41f69.web.app/tronnote
+- Provide a public YouTube demonstration video no longer than three minutes, in English or with English subtitles.
 - Use the installer and access the app at http://127.0.0.1:5173/tronnote

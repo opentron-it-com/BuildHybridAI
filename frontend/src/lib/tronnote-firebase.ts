@@ -1,5 +1,5 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
-import { CustomProvider, initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
+import { CustomProvider, initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import {
   getAI,
   getGenerativeModel,
@@ -74,7 +74,7 @@ function initializeAppCheckIfNeeded(app: FirebaseApp): void {
             throw new Error('Firebase App Check debug token was not used.');
           },
         })
-      : new ReCaptchaV3Provider(siteKey),
+      : new ReCaptchaEnterpriseProvider(siteKey),
     isTokenAutoRefreshEnabled: true,
   });
   appCheckInitialized = true;
