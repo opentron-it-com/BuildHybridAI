@@ -25,11 +25,3 @@ The optional OpenTron route advisor at `/v1/tronnote/route` receives only action
 The hybrid SDK prefers on-device inference for short summaries, action items, and tags, and keeps notes with common email/phone patterns local-first. Other notes with 1,800 or more characters, and all-notes synthesis, prefer cloud inference. Firebase AI Logic can still use the alternative route; the result badge shows the actual source. The Web on-device path requires desktop Chrome 139 or later and an available Chrome Prompt API model. The first model download may take time.
 
 Run `npm test -- --run src/lib/tronnote-routing.test.ts` for routing tests and `npm run build:tauri` to type-check and build the frontend.
-
-## Submission checklist
-
-- Select Web (Chrome) as the project platform.
-- Keep the GitHub repository public and licensed under Apache-2.0.
-- Hosted judging demo: https://triplemlogisticstimemngt-41f69.web.app/tronnote
-- Provide a public YouTube demonstration video no longer than three minutes, in English or with English subtitles.
-- Use the installer and access the app at http://127.0.0.1:5173/tronnote
